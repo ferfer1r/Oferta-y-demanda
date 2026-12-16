@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La panadería de Paco: oferta y demanda</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap');
+:root{--bg:#f3f8f7;--card:#fff;--ink:#21323a;--line:#cfdedd;--o:#e8740c;--d:#1769d1;--e:#138a4f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111c21;--card:#1a2930;--ink:#eaf2f2;--line:#365059;--o:#ff9a3d;--d:#63a8ff;--e:#3fd68c;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;margin:0 0 8px;line-height:1.15}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{font-size:1.9rem}p{margin:6px 0}
+header,section{max-width:1080px;margin:auto;padding:24px 18px}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header>div{flex:1;min-width:280px}header>svg{width:300px;max-width:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--line);display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:8px}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:5px 12px;border-radius:99px}nav a:hover{background:var(--line)}
+section{scroll-margin-top:55px}
+.box{background:var(--card);border-radius:22px;padding:18px;border:2px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:center}
+.three{display:grid;grid-template-columns:130px 1fr 130px;gap:8px;align-items:center;text-align:center}
+.chart{width:100%;height:auto;display:block;touch-action:none}
+input[type=range]{width:100%;height:34px;accent-color:var(--c,var(--e))}
+.big{font:600 1.6rem Fredoka,sans-serif;color:var(--c,var(--ink))}
+.icons{display:flex;flex-wrap:wrap;gap:3px;min-height:76px;align-content:flex-start}
+.icons svg{width:34px;height:34px;animation:pop .35s both}
+@keyframes pop{from{transform:scale(0)}}
+.who svg{width:100px}.bubble{background:var(--bg);border:2px solid var(--c);border-radius:14px;padding:8px;font-weight:700;font-size:.9rem;min-height:78px}
+.status{border-radius:14px;padding:12px;text-align:center;font-weight:700;border:3px solid var(--c);color:var(--c);margin:10px 0}
+button{font:700 1rem Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:99px;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--e);border-color:var(--e);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+@media(max-width:760px){.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}.three>.mid{grid-column:1/-1;order:-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="pan" viewBox="0 0 40 40"><g transform="rotate(-40 20 20)"><rect x="1" y="13" width="38" height="14" rx="7" fill="#d99a4e" stroke="#8a5523" stroke-width="1.5"/><path d="M9 16l5 7M18 16l5 7M27 16l5 7" stroke="#fbe2b0" stroke-width="2.5" stroke-linecap="round"/></g></symbol>
+<symbol id="paco" viewBox="0 0 100 120"><path d="M15 120q0-48 35-48t35 48z" fill="#e8740c"/><path d="M34 82h32l5 38H29z" fill="#fff"/><circle cx="50" cy="52" r="23" fill="#f0c09a"/><path d="M28 36q-16-22 8-24 14-18 30 0 24 2 6 24z" fill="#fff" stroke="#bbb"/><circle cx="42" cy="50" r="3" fill="#333"/><circle cx="58" cy="50" r="3" fill="#333"/><path d="M36 61q14-9 28 0-14 4-28 0" fill="#6b4226"/><path d="M42 66q8 6 16 0" fill="none" stroke="#933" stroke-width="2"/></symbol>
+<symbol id="cli" viewBox="0 0 100 120"><path d="M15 120q0-48 35-48t35 48z" fill="#1769d1"/><circle cx="50" cy="48" r="25" fill="#c98e66"/><path d="M24 48q-4-33 28-32 30 1 25 34-8-22-22-22-13 14-31 20" fill="#3b2a22"/><circle cx="42" cy="50" r="3" fill="#222"/><circle cx="60" cy="50" r="3" fill="#222"/><path d="M42 62q9 8 18 0" fill="none" stroke="#622" stroke-width="2.5"/><path d="M68 92h24l-3 26H71z" fill="#d9b279"/><path d="M73 92l6-20 9 4-6 17" fill="#d99a4e"/></symbol>
+</defs></svg>
+
+<header><div><h1>La panadería de Paco</h1><p>Paco vende barras de pan. Sus vecinos las compran. Entre los dos deciden, sin reunirse, cuánto cuesta una barra.</p></div>
+<svg viewBox="0 0 300 200" role="img" aria-label="Fachada de la panadería de Paco"><rect x="30" y="60" width="240" height="135" rx="6" fill="#f6d9a8"/><rect x="45" y="20" width="210" height="34" rx="10" fill="#7a4a22"/><text x="150" y="43" text-anchor="middle" fill="#fff" font-size="19" font-family="Fredoka,sans-serif">PAN DE PACO</text><path d="M22 60h256l-8 30q-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0-15 14-30 0z" fill="#e8740c"/><rect x="48" y="108" width="125" height="65" rx="6" fill="#bfe3ee" stroke="#7a4a22" stroke-width="4"/><g><use href="#pan" x="55" y="135" width="38" height="38"/><use href="#pan" x="92" y="135" width="38" height="38"/><use href="#pan" x="129" y="135" width="38" height="38"/></g><use href="#paco" x="192" y="100" width="68" height="95"/><path d="M10 196h280" stroke="#8aa" stroke-width="4"/></svg></header>
+
+<nav><a href="#s1">Oferta</a><a href="#s2">Demanda</a><a href="#s3">Equilibrio</a><a href="#s4">Simulación</a><a href="#s5">Cambios</a></nav>
+
+<section id="s1"><h2 style="color:var(--o)">Oferta: lo que Paco quiere vender</h2><div class="two">
+<div class="box" style="--c:var(--o)"><p><b>Si el pan se paga mejor, a Paco le compensa hornear más.</b> Cubre el coste de más harina, más horno y más horas.</p>
+<div class="who"><svg viewBox="0 0 100 120"><use href="#paco"/></svg></div>
+<div class="big" id="t1"></div><input type="range" class="price" aria-label="Precio de la barra"><div class="icons" id="i1"></div><small>Cada dibujo son 10 barras.</small></div>
+<div class="box"><svg class="chart" id="c1"></svg></div></div></section>
+
+<section id="s2"><h2 style="color:var(--d)">Demanda: lo que los vecinos quieren comprar</h2><div class="two">
+<div class="box" style="--c:var(--d)"><p><b>Si el pan sube, se compra menos.</b> El dinero da para menos y algunos cambian a pan de molde, picos o el súper.</p>
+<div class="who"><svg viewBox="0 0 100 120"><use href="#cli"/></svg></div>
+<div class="big" id="t2"></div><input type="range" class="price" aria-label="Precio de la barra"><div class="icons" id="i2"></div><small>Cada dibujo son 10 barras.</small></div>
+<div class="box"><svg class="chart" id="c2"></svg></div></div></section>
+
+<section id="s3"><h2 style="color:var(--e)">Equilibrio: Paco y los vecinos se ponen de acuerdo</h2>
+<p>Arrastra la línea del precio sobre el gráfico (o usa el control) y busca el cruce.</p>
+<div class="box three">
+<div class="who" style="--c:var(--o)"><svg viewBox="0 0 100 120"><use href="#paco"/></svg><div class="bubble" id="bp"></div></div>
+<div class="mid"><svg class="chart" id="c3" style="cursor:ns-resize"></svg><input type="range" class="price" aria-label="Precio de la barra"></div>
+<div class="who" style="--c:var(--d)"><svg viewBox="0 0 100 120"><use href="#cli"/></svg><div class="bubble" id="bc"></div></div></div>
+<div class="status" id="st3" aria-live="polite"></div>
+<div class="row"><button class="go" id="auto">Dejar que el mercado ajuste el precio</button></div></section>
+
+<section id="s4"><h2>Simulación: el mostrador de hoy</h2><div class="box">
+<div class="big" id="t4"></div><input type="range" class="price" aria-label="Precio de la barra">
+<div class="row"><button data-p="0.6">Pan barato</button><button data-p="1">Precio de equilibrio</button><button data-p="1.4">Pan caro</button></div>
+<div class="status" id="st4"></div>
+<h3 style="color:var(--o)" id="h4o"></h3><div class="icons" id="i4o"></div>
+<h3 style="color:var(--d)" id="h4d"></h3><div class="icons" id="i4d"></div>
+<small>Cada barra dibujada son 10. Las rodeadas en rojo sobran o faltan.</small></div></section>
+
+<section id="s5"><h2>Cambios en el mercado</h2>
+<div class="row" id="ev"></div><div class="box two"><div><h3 id="et"></h3><p id="ex"></p><div class="big" id="er" style="--c:var(--e)"></div><small>Línea discontinua: antes. Línea continua: después.</small></div><svg class="chart" id="c5"></svg></div></section>
+
+<script>
+const $=id=>document.getElementById(id), MIN=.4, MAX=1.6;
+let price=1.4, timer;
+const S=(p,k=0)=>Math.round(20+80*p+k), D=(p,k=0)=>Math.round(180-80*p+k);
+const eur=p=>p.toFixed(2).replace('.',',')+' €';
+const X=q=>60+q*2.1, Y=p=>310-(p-.2)*185;
+const ln=(a,b,c,d,col,w=4,dash='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash}"/>`;
+const tx=(x,y,t,col='var(--ink)',a='middle',s=14)=>`<text x="${x}" y="${y}" fill="${col}" text-anchor="${a}" font-size="${s}" font-weight="700">${t}</text>`;
+const dot=(q,p,col,r=7)=>`<circle cx="${X(q)}" cy="${Y(p)}" r="${r}" fill="${col}" stroke="var(--card)" stroke-width="3"/>`;
+const curve=(f,k,col,dash)=>ln(X(f(MIN,k)),Y(MIN),X(f(MAX,k)),Y(MAX),col,dash?2.5:5,dash?'7 7':'');
+function base(){let g=ln(60,20,60,310,'var(--ink)',2)+ln(60,310,490,310,'var(--ink)',2)+tx(62,14,'Precio (€)','var(--ink)','start')+tx(488,350,'Barras al día','var(--ink)','end');
+ for(let p=.4;p<1.7;p+=.2)g+=ln(60,Y(p),480,Y(p),'var(--line)',1)+tx(52,Y(p)+5,p.toFixed(2).replace('.',','),'var(--ink)','end',12);
+ for(let q=0;q<=200;q+=40)g+=tx(X(q),328,q,'var(--ink)','middle',12);return g}
+function paint(id,g,label){const e=$(id);e.setAttribute('viewBox','0 0 500 358');e.setAttribute('role','img');e.setAttribute('aria-label',label);e.innerHTML=base()+g}
+function single(id,f,col,name){const q=f(price);
+ paint(id,curve(f,0,col)+ln(60,Y(price),X(q),Y(price),col,2,'5 5')+ln(X(q),Y(price),X(q),310,col,2,'5 5')+dot(q,price,col,9)+tx(X(f(1.6)),Y(1.6)-10,name,col),name+': '+q+' barras a '+eur(price))}
+const loaves=(n,bad=0,from=99)=>Array.from({length:Math.round(n/10)},(_,i)=>`<svg viewBox="0 0 40 40">${i>=from?'<circle cx="20" cy="20" r="18" fill="none" stroke="#e0393e" stroke-width="3" stroke-dasharray="4 3"/>':''}<use href="#pan"/></svg>`).join('');
+let cache={};
+function icons(id,n,from=99){const k=n+'-'+from;if(cache[id]!==k){cache[id]=k;$(id).innerHTML=loaves(n,0,from)}}
+function render(){
+ const s=S(price),d=D(price),gap=s-d,eq=gap===0;
+ document.querySelectorAll('.price').forEach(i=>i.value=price);
+ single('c1',S,'var(--o)','Oferta');single('c2',D,'var(--d)','Demanda');
+ $('t1').textContent=`A ${eur(price)}, Paco hornea ${s} barras`;$('t2').textContent=`A ${eur(price)}, los vecinos quieren ${d}`;
+ icons('i1',s);icons('i2',d);
+ let g='';
+ if(!eq){const a=X(Math.min(s,d)),b=X(Math.max(s,d));g+=`<rect x="${a}" y="${Y(price)-12}" width="${b-a}" height="24" rx="6" fill="#e0393e" opacity=".22"/>`+tx((a+b)/2,Y(price)+(price>1?-20:30),(gap>0?'Sobran ':'Faltan ')+Math.abs(gap),'#e0393e')}
+ g+=curve(S,0,'var(--o)')+curve(D,0,'var(--d)')+tx(X(S(1.6)),Y(1.6)-10,'Oferta (Paco)','var(--o)')+tx(X(D(.4)),Y(.4)+20,'Demanda (vecinos)','var(--d)')
+ +ln(X(100),Y(1),X(100),310,'var(--e)',2,'5 5')+ln(60,Y(1),X(100),Y(1),'var(--e)',2,'5 5')
+ +`<circle cx="${X(100)}" cy="${Y(1)}" r="16" fill="var(--e)" opacity=".3"><animate attributeName="r" values="11;22;11" dur="2s" repeatCount="indefinite"/></circle>`+dot(100,1,'var(--e)',9)
+ +tx(X(100),Y(1)-30,'Equilibrio: 1,00 € y 100 barras','var(--e)','middle',15)
+ +ln(60,Y(price),480,Y(price),'var(--ink)',2)+dot(s,price,'var(--o)')+dot(d,price,'var(--d)')+`<rect x="420" y="${Y(price)-12}" width="72" height="24" rx="12" fill="var(--ink)"/>`+tx(456,Y(price)+5,eur(price),'var(--card)');
+ paint('c3',g,`Precio ${eur(price)}: oferta ${s}, demanda ${d}`);
+ $('bp').textContent=eq?`¡Vendo las ${s}! No me sobra ni una.`:gap>0?`He hecho ${s} y me sobran ${gap}. Tendré que bajar el precio.`:`Solo hago ${s}. ¡Hay cola! Puedo subirlo.`;
+ $('bc').textContent=eq?`Queremos ${d} y todos tenemos pan.`:gap>0?`A ${eur(price)} solo queremos ${d}.`:`Queremos ${d} y ${-gap} nos quedamos sin pan.`;
+ const msg=eq?'Equilibrio: cantidad ofrecida = cantidad demandada = 100 barras':gap>0?`Exceso de oferta: sobran ${gap} barras, así que el precio tiende a bajar ↓`:`Exceso de demanda: faltan ${-gap} barras, así que el precio tiende a subir ↑`;
+ const col=eq?'var(--e)':gap>0?'var(--o)':'var(--d)';
+ ['st3','st4'].forEach(i=>{$(i).textContent=msg;$(i).style.setProperty('--c',col)});
+ $('t4').textContent='Precio: '+eur(price);$('h4o').textContent=`Disponibles: ${s} barras`;$('h4d').textContent=`Las quieren comprar: ${d} barras`;
+ icons('i4o',s,gap>0?Math.round(d/10):99);icons('i4d',d,gap<0?Math.round(s/10):99);
+}
+const stop=()=>clearInterval(timer);
+const set=p=>{price=Math.round(Math.min(MAX,Math.max(MIN,p))*20)/20;render()};
+document.querySelectorAll('.price').forEach(i=>{Object.assign(i,{min:MIN,max:MAX,step:.05});i.oninput=()=>{stop();set(+i.value)}});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{stop();set(+b.dataset.p)});
+$('auto').onclick=()=>{stop();if(price===1)set(1.5);timer=setInterval(()=>{set(price+(price>1?-.05:.05));if(price===1)stop()},500)};
+const c3=$('c3');
+const drag=e=>{const r=c3.getBoundingClientRect(),y=(e.clientY-r.top)*358/r.height;stop();set(.2+(310-y)/185)};
+c3.onpointerdown=e=>{c3.setPointerCapture(e.pointerId);drag(e)};c3.onpointermove=e=>{if(e.buttons)drag(e)};
+
+const E=[
+['Sube la harina',-40,0,'Producir cada barra cuesta más. Paco ofrece menos a cada precio: la oferta se desplaza a la izquierda.'],
+['Un influencer lo recomienda',0,40,'Más gente quiere su pan. La demanda se desplaza a la derecha.'],
+['Abre otra panadería',40,0,'Hay más pan en el barrio: la oferta del mercado se desplaza a la derecha. Ojo: Paco ahora comparte clientes y puede vender menos.']];
+let now=[0,0],raf;
+function shift(ks,kd){
+ let g=curve(S,0,'var(--o)',ks)+curve(D,0,'var(--d)',kd)+curve(S,ks,'var(--o)')+curve(D,kd,'var(--d)');
+ const p=1+(kd-ks)/160,q=100+(kd+ks)/2;
+ g+=dot(100,1,'var(--line)')+dot(q,p,'var(--e)',10)+tx(X(q),Y(p)-18,eur(p)+' y '+Math.round(q)+' barras','var(--e)');
+ paint('c5',g,'Nuevo equilibrio: '+eur(p))}
+function pick(n){const [t,ks,kd,x]=E[n],from=[...now],t0=performance.now();cancelAnimationFrame(raf);
+ [...$('ev').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ $('et').textContent=t;$('ex').textContent=x;
+ const p=1+(kd-ks)/160,q=100+(kd+ks)/2;$('er').textContent=`Precio ${p>1?'sube ↑':'baja ↓'} y cantidad ${q>100?'sube ↑':'baja ↓'}`;
+ const step=t=>{const a=Math.min(1,Math.max(0,(t-t0)/800));now=[from[0]+(ks-from[0])*a,from[1]+(kd-from[1])*a];shift(...now);if(a<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+E.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e[0];b.onclick=()=>pick(i);$('ev').append(b)});
+render();shift(0,0);pick(0);
+</script></body></html>
